@@ -120,6 +120,7 @@ class JavdbSearcher extends BaseSearcher {
 
             if (!boxes.length) {
                 console.warn("[javdb] 没有搜索结果，可能被 Cloudflare 拦截或搜索为空：", html.find("title").text());
+                showPageToast('javdb：没有搜索结果，可能被 Cloudflare 拦截或搜索为空', true);
                 return null;
             }
 
@@ -133,6 +134,7 @@ class JavdbSearcher extends BaseSearcher {
             return result;
         } catch (error) {
             console.error("[javdb] 搜索失败：", error);
+            showPageToast('javdb 搜索失败：' + (error?.message || error), true);
             return null;
         }
     }

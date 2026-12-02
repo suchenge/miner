@@ -39,12 +39,14 @@ function showPageToast(text, isError = false) {
         toast.id = TOAST_ID;
         toast.style.cssText = [
             'position:fixed',
-            'right:20px',
-            'bottom:20px',
+            'top:20px',
+            'left:50%',
+            'transform:translateX(-50%)',
             'z-index:2147483647',
             'max-width:320px',
             'padding:10px 14px',
             'border-radius:6px',
+            'background:rgba(30,140,70,.9)',
             'color:#fff',
             'font:13px/1.45 system-ui,-apple-system,sans-serif',
             'box-shadow:0 4px 14px rgba(0,0,0,.28)',
@@ -56,7 +58,7 @@ function showPageToast(text, isError = false) {
         (document.body || document.documentElement).appendChild(toast);
     }
 
-    toast.style.background = isError ? 'rgba(160,30,30,.9)' : 'rgba(0,0,0,.82)';
+    toast.style.background = isError ? 'rgba(160,30,30,.9)' : 'rgba(30,140,70,.9)';
     toast.textContent = text;
     clearTimeout(toast._minerToastTimer);
     requestAnimationFrame(() => { toast.style.opacity = '1'; });
